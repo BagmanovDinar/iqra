@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iqra — Коран до Рамадана</title>
+<meta name="description" content="Научитесь читать Коран до Рамадана: 8 недель с хафизом, для взрослых и детей. Онлайн, на русском, английском и турецком.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion, но тихо и с достоинством: мало цветов, тонкий орнамент, воздух
+   IDEA   разворот иллюминированного мусхафа — рамка-арка, гирих по полям, золото по зелени
+   PICTURE арка-михраб с аятом «Икра», слова загораются по очереди, как при чтении по слогам
+   COLOUR изумруд #0e4a37 (ведущий), мята #dcefe4 (опора), шафран-золото #e0a93b (акцент), лазурит для детей
+   TYPE   Unbounded (заголовки), Onest (текст), Amiri Quran (аяты), Amiri (буквы)
+   LAYOUT ноутбук: арка слева, заголовок и отсчёт справа; телефон: заголовок, арка, кнопка */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfcf9,#0a1712);
+--ink:light-dark(#10241c,#e7f1ea);
+--mute:light-dark(#4b6358,#9fb8ab);
+--em:#0e4a37;--em2:#0b3a2b;--em3:light-dark(#145c45,#1d6e54);
+--mint:light-dark(#dcefe4,#12271f);
+--paper:light-dark(#fffdf6,#10211a);
+--gold:#e0a93b;--gold2:light-dark(#9a6a10,#e9bc5c);
+--lapis:#2456a8;--rose:#d9614c;
+--line:light-dark(#d3e2d9,#22392f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Onest,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Onest,sans-serif;font-weight:600;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.6vw,46px)}
+h3{font-size:19px;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+.ar{font-family:"Amiri Quran",Amiri,serif;direction:rtl;font-weight:400}
+.arl{font-family:Amiri,serif;direction:rtl}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(48px,6vw,96px) max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;border:0;background:var(--gold);color:#1d1404;font:600 16px Onest,sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{background:#f0bd52;transform:translateY(-2px)}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
+.ghost:hover{background:rgba(255,255,255,.08)}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in oklab,var(--em2) 92%,transparent);backdrop-filter:blur(10px);color:#eaf5ee}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 18px Unbounded,sans-serif}
+.logo .ar{font-size:30px;line-height:1;color:var(--gold)}
+nav .links{display:flex;gap:22px;margin-left:auto;font-size:15px}
+nav .links a{text-decoration:none;opacity:.85}
+nav .links a:hover{opacity:1;color:var(--gold)}
+.lang{display:flex;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:3px}
+.lang button{background:none;border:0;color:#eaf5ee;font:600 13px Onest;padding:0 12px;min-height:34px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--gold);color:#1d1404}
+@media(max-width:860px){nav .links{display:none}.lang{margin-left:auto}}
+/* hero */
+.hero{background:var(--em);color:#eef7f1;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:var(--girih);background-size:120px;opacity:.11}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center}
+.arch{position:relative;aspect-ratio:5/6;max-height:640px;width:100%}
+.arch svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.arch .inner{position:absolute;left:16%;right:16%;top:38%;bottom:8%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#14362a;gap:10px}
+.ayah{font-size:clamp(24px,3.1vw,40px);line-height:1.9;display:flex;flex-wrap:wrap;justify-content:center;gap:0 .28em}
+.ayah span{transition:color .4s;color:#a9bdb2}
+.ayah span.on{color:#0e4a37}
+.ayah span.done{color:#2b5e4b}
+.tr{font-size:clamp(14px,1.4vw,17px);font-weight:600;color:#7a560f;min-height:1.6em;letter-spacing:.01em}
+.mean{font-size:14px;color:#4d6a5d;max-width:28ch}
+.src{font-size:13px;color:#7d9188}
+.hero h1{font-size:clamp(36px,5vw,64px)}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.lead{font-size:clamp(17px,1.5vw,19px);margin-top:20px;max-width:46ch;color:#cfe5d8}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.count{margin-top:38px;display:flex;align-items:center;gap:18px;padding:16px 20px;border:1px solid rgba(255,255,255,.18);border-radius:20px;background:rgba(0,0,0,.14);max-width:520px}
+.moon{flex:none;width:58px;height:58px}
+.cd{display:flex;gap:6px;align-items:flex-start}
+.cd>div{text-align:center;min-width:3.2ch}
+.cd i{font:600 clamp(22px,2.4vw,30px)/1 Unbounded;color:rgba(224,169,59,.6);font-style:normal;padding-top:1px}
+.cd b{display:block;font:600 clamp(24px,2.6vw,32px)/1 Unbounded;font-variant-numeric:tabular-nums;color:#fff;letter-spacing:-.02em}
+.cd b.tick{animation:tick .35s ease-out}
+@keyframes tick{from{opacity:.35;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.cd small{display:block;font-size:12.5px;color:#a8c9b8;margin-top:4px}
+.cd .sec b{color:var(--gold)}
+@media(max-width:440px){.moon{display:none}.count{padding:14px 16px}.cd{gap:4px}.cd small{font-size:12px}}
+.count p{font-size:13.5px;color:#a8c9b8;margin-top:6px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.arch{max-width:460px;margin:0 auto;order:2}.hero .txt{order:1}}
+/* facts */
+.facts{background:var(--em2);color:#eaf5ee;padding-block:26px}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.facts div{border-left:1px solid rgba(224,169,59,.5);padding-left:16px}
+.facts b{display:block;font:600 clamp(22px,2.4vw,30px)/1.1 Unbounded;color:var(--gold)}
+.facts span{font-size:14.5px;color:#bcd6c8}
+@media(max-width:760px){.facts .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* path */
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:end;margin-bottom:40px}
+.head p{color:var(--mute);font-size:17px;max-width:52ch}
+@media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}}
+.path{display:grid;grid-template-columns:repeat(8,minmax(132px,1fr));gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+.step{scroll-snap-align:start;background:var(--paper);border:1px solid var(--line);border-radius:90px 90px 16px 16px;padding:22px 16px 18px;display:flex;flex-direction:column;gap:10px;position:relative;transition:transform .3s,border-color .3s}
+.step:hover{transform:translateY(-6px);border-color:var(--gold)}
+.step .n{font:700 28px Amiri;color:var(--gold2);text-align:center;line-height:1}
+.step .ex{font-family:"Amiri Quran",Amiri;direction:rtl;font-size:32px;text-align:center;line-height:1.7;color:var(--em3);min-height:62px;display:flex;align-items:center;justify-content:center}
+.step .wk{font-size:13px;color:var(--mute)}
+.step h3{font-size:15.5px;font-family:Onest;font-weight:700;letter-spacing:0}
+.step p{font-size:14px;color:var(--mute);line-height:1.45}
+.step:last-child{background:var(--em);color:#eaf5ee;border-color:var(--em)}
+.step:last-child .ex{color:var(--gold)}.step:last-child p,.step:last-child .wk{color:#b9d6c6}
+/* lab */
+.lab{background:var(--mint)}
+.labgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:900px){.labgrid{grid-template-columns:minmax(0,1fr)}}
+.abc{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;direction:rtl}
+.abc button{aspect-ratio:1;border:1px solid var(--line);background:var(--paper);border-radius:14px;font:400 clamp(24px,3vw,34px)/1 Amiri;color:var(--ink);cursor:pointer;transition:background .2s,transform .2s;display:flex;align-items:center;justify-content:center;padding-bottom:6px;min-height:44px}
+.abc button:hover{transform:scale(1.06)}
+.abc button[aria-pressed=true]{background:var(--em);color:var(--gold);border-color:var(--em)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:clamp(20px,3vw,32px);position:sticky;top:84px}
+.card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.big{font:400 clamp(84px,11vw,128px)/1 Amiri;color:var(--em3);direction:rtl;text-align:center;height:1.75em;padding-top:.15em;overflow:visible}
+.card h3{font-size:24px}
+.card .meta{color:var(--mute);font-size:15px;margin-top:4px}
+.forms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px;direction:rtl}
+.forms div{border-radius:14px;background:var(--mint);text-align:center;padding:8px 4px}
+.forms b{display:block;font:400 38px/1.9 Amiri;color:var(--ink);height:1.9em}
+.forms small{display:block;direction:ltr;font-size:12.5px;color:var(--mute)}
+.forms .na{opacity:.35}
+.note{font-size:13.5px;color:var(--mute);margin-top:10px}
+.nm{margin-top:8px;background:none;border:0;padding:6px 0;min-height:36px;color:var(--gold2);font:600 14px Onest;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.say{width:52px;height:52px;flex:none;border-radius:50%;border:0;background:var(--gold);cursor:pointer;display:grid;place-items:center}
+.say svg{width:22px;height:22px}
+.syl{margin-top:22px;border-top:1px dashed var(--line);padding-top:18px}
+.syl .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.syl button{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 14.5px Onest;cursor:pointer}
+.syl button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.sylout{display:flex;align-items:center;gap:18px;margin-top:14px}
+.sylout .s{font:400 64px/1.4 Amiri;color:var(--em3);direction:rtl;min-width:1.6em;text-align:center}
+.sylout .t{font:600 22px Unbounded;color:var(--gold2)}
+/* who */
+.who{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border-radius:32px;overflow:hidden}
+.who>div{padding:clamp(26px,4vw,48px);position:relative}
+.adult{background:var(--em);color:#eaf5ee}
+.kid{background:#fff3d9;color:#2b2008}
+:root[data-theme=dark] .kid{background:#2a2312;color:#f6ead0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .kid{background:#2a2312;color:#f6ead0}}
+.who h3{font-size:clamp(24px,2.6vw,32px);margin:14px 0 14px}
+.who ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
+.who li{display:flex;gap:12px;font-size:16px;line-height:1.45}
+.who li::before{content:"";flex:none;width:10px;height:10px;margin-top:7px;transform:rotate(45deg);background:var(--gold)}
+.kid li::before{background:var(--lapis)}
+.who .tag{display:inline-block;font-size:13.5px;font-weight:600;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.12)}
+.kid .tag{background:rgba(36,86,168,.12);color:var(--lapis)}
+:root[data-theme=dark] .kid .tag{color:#8fb3ff}
+.who svg.deco{position:absolute;right:18px;top:18px;width:84px;height:84px;opacity:.9}
+@media(max-width:760px){.who{grid-template-columns:minmax(0,1fr)}}
+/* teacher */
+.teach{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:center}
+.seal{aspect-ratio:1;border-radius:50%;background:var(--em);display:grid;place-items:center;position:relative;max-width:380px;width:100%;margin:0 auto}
+.seal svg{position:absolute;inset:0;width:100%;height:100%}
+.seal .ar{font-size:clamp(64px,9vw,104px);color:var(--gold);position:relative;line-height:1}
+.teach h2{margin-bottom:18px}
+.teach p{color:var(--mute);font-size:17px;max-width:58ch}
+.teach dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:28px 0 0}
+.teach dt{font-size:13.5px;color:var(--mute)}
+.teach dd{margin:4px 0 0;font-weight:600;font-size:16px}
+@media(max-width:760px){.teach{grid-template-columns:minmax(0,1fr)}.teach dl{grid-template-columns:minmax(0,1fr)}}
+/* hadith */
+.hadith{background:var(--em2);color:#eaf5ee;text-align:center}
+.hadith .ar{font-size:clamp(32px,4.4vw,56px);line-height:1.8;color:var(--gold)}
+.hadith p{font-size:clamp(18px,1.8vw,22px);max-width:40ch;margin:10px auto 0;color:#d6eadf}
+.hadith small{display:block;margin-top:12px;color:#94b8a6;font-size:14px}
+/* plans */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.plan{border:1px solid var(--line);border-radius:26px;padding:28px;display:flex;flex-direction:column;gap:12px;background:var(--paper)}
+.plan.hit{background:var(--em);color:#eaf5ee;border-color:var(--em)}
+.plan .pr{font:600 clamp(28px,3vw,36px) Unbounded;white-space:nowrap}
+.plan .pr small{font:500 14px Onest;opacity:.7}
+.plan ul{margin:6px 0 10px;padding-left:18px;display:grid;gap:6px;font-size:15px}
+.plan .btn{margin-top:auto;justify-content:center}
+.plan:not(.hit) .btn{background:var(--ink);color:var(--bg)}
+.plan .badge{align-self:flex-start;font-size:13px;font-weight:600;background:var(--gold);color:#1d1404;padding:4px 10px;border-radius:999px}
+.sample{font-size:13.5px;color:var(--mute);margin-top:16px}
+@media(max-width:860px){.plans{grid-template-columns:minmax(0,1fr)}}
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px}
+.faq details{border-bottom:1px solid var(--line);padding:18px 0}
+.faq summary{cursor:pointer;font-weight:600;font-size:17.5px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:"+";font:500 24px/1 Unbounded;color:var(--gold2);transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin-top:10px;color:var(--mute);max-width:62ch}
+@media(max-width:760px){.faq{grid-template-columns:minmax(0,1fr)}}
+/* form */
+.join{background:var(--em);color:#eaf5ee;position:relative;overflow:hidden}
+.join::before{content:"";position:absolute;inset:0;background-image:var(--girih);background-size:120px;opacity:.09}
+.join .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.join p{color:#cfe5d8;font-size:17px;margin-top:16px;max-width:44ch}
+form{background:var(--paper);color:var(--ink);border-radius:28px;padding:clamp(22px,3vw,34px);display:grid;gap:14px}
+label{font-size:14px;font-weight:600;display:grid;gap:6px}
+input,select{font:16px Onest;min-height:50px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.seg label{display:block}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:flex;align-items:center;justify-content:center;min-height:46px;border:1.5px solid var(--line);border-radius:12px;font-weight:500;cursor:pointer;text-align:center;padding:0 6px;font-size:14.5px}
+.seg input:checked+span{background:var(--em);color:#fff;border-color:var(--em)}
+.seg input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+form .btn{justify-content:center;width:100%}
+.join form .note{color:var(--mute);font-size:13.5px;margin-top:0}
+.faq aside p{color:var(--mute);margin:16px 0 22px;max-width:34ch}
+.ok{display:none;text-align:center;padding:30px 10px}
+.ok .ar{font-size:44px;color:var(--em3)}
+form.sent>*:not(.ok){display:none}form.sent .ok{display:block}
+@media(max-width:860px){.join .wrap{grid-template-columns:minmax(0,1fr)}}
+footer{background:#071510;color:#9fbcae;padding:36px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+/* motion */
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.drawn{stroke-dasharray:var(--len,2000);stroke-dashoffset:var(--len,2000);animation:draw 2.6s cubic-bezier(.6,.1,.2,1) .2s forwards}
+.rot{transform-origin:50% 50%;animation:spin 140s linear infinite}
+@supports (animation-timeline:view()){
+.step{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+@keyframes rise{from{transform:translateY(24px)}to{transform:none}}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.drawn{stroke-dashoffset:0}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav>
+ <div class="wrap">
+  <a class="logo" href="#top"><span class="ar">اقْرَأْ</span><span>Iqra</span></a>
+  <div class="links">
+   <a href="#path" data-t="nPath">Программа</a>
+   <a href="#lab" data-t="nLab">Попробовать</a>
+   <a href="#teacher" data-t="nTeacher">Преподаватель</a>
+   <a href="#plans" data-t="nPlans">Стоимость</a>
+   <a href="#faq" data-t="nFaq">Вопросы</a>
+  </div>
+  <div class="lang" role="group" aria-label="Language">
+   <button data-l="ru" aria-pressed="true">RU</button><button data-l="en" aria-pressed="false">EN</button><button data-l="tr" aria-pressed="false">TR</button>
+  </div>
+ </div>
+</nav>
+
+<header class="hero band" id="top">
+ <div class="wrap">
+  <div class="arch" aria-label="Сура аль-Алак, аят 1">
+   <svg viewBox="0 0 500 600" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <defs>
+     <linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#f3ecd8"/></linearGradient>
+     <pattern id="gp" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M25 3 31 19 47 25 31 31 25 47 19 31 3 25 19 19Z" fill="none" stroke="#e0a93b" stroke-width="1.2" opacity=".55"/><circle cx="25" cy="25" r="3" fill="#e0a93b" opacity=".5"/></pattern>
+    </defs>
+    <path d="M30 590V250C30 120 140 40 250 8 360 40 470 120 470 250V590Z" fill="#0b3a2b"/>
+    <path d="M30 590V250C30 120 140 40 250 8 360 40 470 120 470 250V590Z" fill="url(#gp)"/>
+    <path class="drawn" style="--len:1900" d="M30 590V250C30 120 140 40 250 8 360 40 470 120 470 250V590" fill="none" stroke="#e0a93b" stroke-width="3"/>
+    <path d="M62 568V262C62 156 152 88 250 58 348 88 438 156 438 262V568Z" fill="url(#pg)"/>
+    <path class="drawn" style="--len:1700" d="M74 556V266C74 166 158 102 250 74 342 102 426 166 426 266V556Z" fill="none" stroke="#c99a3c" stroke-width="1.4"/>
+    <g transform="translate(250 168)">
+     <g class="rot">
+      <g id="petals" fill="none" stroke="#c99a3c" stroke-width="1.3">
+       <path d="M0-52 15-15 52 0 15 15 0 52-15 15-52 0-15-15Z"/>
+       <path d="M0-52 15-15 52 0 15 15 0 52-15 15-52 0-15-15Z" transform="rotate(45)"/>
+      </g>
+      <circle r="58" fill="none" stroke="#c99a3c" stroke-width=".8" stroke-dasharray="2 5"/>
+     </g>
+     <circle r="20" fill="#0e4a37"/>
+     <path d="M0-12 3.5-3.5 12 0 3.5 3.5 0 12-3.5 3.5-12 0-3.5-3.5Z" fill="#e0a93b"/>
+    </g>
+    <path d="M30 590H470" stroke="#e0a93b" stroke-width="3"/>
+   </svg>
+   <div class="inner">
+    <div class="ayah ar" id="ayah" dir="rtl"></div>
+    <div class="tr" id="tr"></div>
+    <div class="mean" data-t="ayahMean">Читай во имя Господа твоего, Который сотворил</div>
+    <div class="src" data-t="ayahSrc">Сура аль-Алак, 96:1 — первые ниспосланные слова</div>
+   </div>
+  </div>
+  <div class="txt">
+   <h1 data-th="h1">Научитесь читать Коран <em>до Рамадана</em></h1>
+   <p class="lead" data-t="lead">Восемь недель с хафизом: от первой буквы до суры аль-Фатиха. Для взрослых и для детей, онлайн, в маленьких группах или один на один.</p>
+   <div class="cta">
+    <a class="btn" href="#join" data-t="cta1">Записаться на пробный урок</a>
+    <a class="btn ghost" href="#lab" data-t="cta2">Попробовать прочитать букву</a>
+   </div>
+   <div class="count">
+    <svg class="moon" viewBox="0 0 60 60" aria-hidden="true"><defs><mask id="hm"><rect width="60" height="60" fill="#fff"/><circle cx="38" cy="25" r="19" fill="#000"/></mask></defs><circle cx="30" cy="30" r="27" fill="none" stroke="rgba(224,169,59,.3)" stroke-width="1.2"/><circle cx="30" cy="30" r="20" fill="#e0a93b" mask="url(#hm)"/><path d="M45 13l1.6 3.6 3.9.4-2.9 2.6.8 3.8-3.4-2-3.4 2 .8-3.8-2.9-2.6 3.9-.4Z" fill="#e0a93b"/></svg>
+    <div>
+     <div class="cd" role="timer" aria-live="off"><div><b id="cdD">—</b><small id="lD"></small></div><i>:</i><div><b id="cdH">—</b><small id="lH"></small></div><i>:</i><div><b id="cdM">—</b><small id="lM"></small></div><i>:</i><div class="sec"><b id="cdS">—</b><small id="lS"></small></div></div>
+     <p data-t="cdNote">До Рамадана 1448. Ожидается 8 февраля 2027, точная дата — по новолунию.</p>
+    </div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<section class="facts">
+ <div class="wrap">
+  <div><b data-t="f1b">8 недель</b><span data-t="f1">от алфавита до чтения сур</span></div>
+  <div><b data-t="f2b">24 урока</b><span data-t="f2">три в неделю по 40 минут</span></div>
+  <div><b data-t="f3b">до 6</b><span data-t="f3">учеников в группе</span></div>
+  <div><b data-t="f4b">RU · EN · TR</b><span data-t="f4">язык занятий на выбор</span></div>
+ </div>
+</section>
+
+<section class="band" id="path">
+ <div class="wrap">
+  <div class="head rise">
+   <h2 data-t="pathH">Восемь ступеней — восемь недель</h2>
+   <p data-t="pathP">Каждая неделя добавляет один навык. Старт 7 декабря, последнее занятие 31 января: остаётся неделя, чтобы спокойно войти в Рамадан и читать самостоятельно.</p>
+  </div>
+  <div class="path" id="steps"></div>
+ </div>
+</section>
+
+<section class="band lab" id="lab">
+ <div class="wrap">
+  <div class="head rise">
+   <h2 data-t="labH">Попробуйте прямо сейчас</h2>
+   <p data-t="labP">Нажмите на букву: увидите, как она меняется в начале, середине и конце слова, и услышите её. Ниже соберите свой первый слог.</p>
+  </div>
+  <div class="labgrid">
+   <div class="abc" id="abc" aria-label="Arabic alphabet"></div>
+   <div class="card" aria-live="polite">
+    <div class="top">
+     <div><h3 id="lName"></h3><div class="meta" id="lMeta"></div><button type="button" class="nm" id="sayName" data-t="nameBtn">▶ Название буквы</button></div>
+     <button class="say" id="say" aria-label="Listen"><svg viewBox="0 0 24 24" fill="#1d1404"><path d="M4 9v6h4l5 4V5L8 9H4Zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4Zm-2.5-8.8v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6Z"/></svg></button>
+    </div>
+    <div class="big" id="lBig"></div>
+    <div class="forms" id="lForms"></div>
+    <p class="note" id="lNote"></p>
+    <div class="syl">
+     <h3 data-t="sylH">Соберите слог</h3>
+     <div class="row" id="harakat"></div>
+     <div class="sylout"><div class="s" id="sOut"></div><div class="t" id="sTr"></div><button class="say" id="saySyl" type="button" aria-label="Play syllable" style="width:44px;height:44px"><svg viewBox="0 0 24 24" fill="#1d1404"><path d="M4 9v6h4l5 4V5L8 9H4Zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4Z"/></svg></button></div>
+     <p class="note" id="sylMsg" aria-live="polite"></p>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <div class="head rise"><h2 data-t="whoH">Один путь, два темпа</h2><p data-t="whoP">Взрослые и дети учатся по одной методике, но уроки устроены по-разному.</p></div>
+  <div class="who">
+   <div class="adult">
+    <svg class="deco" viewBox="0 0 80 80" aria-hidden="true"><path d="M40 4 50 30 76 40 50 50 40 76 30 50 4 40 30 30Z" fill="none" stroke="#e0a93b" stroke-width="2"/><path d="M40 4 50 30 76 40 50 50 40 76 30 50 4 40 30 30Z" transform="rotate(45 40 40)" fill="none" stroke="#e0a93b" stroke-width="2" opacity=".5"/></svg>
+    <span class="tag" data-t="aTag">Взрослым</span>
+    <h3 data-t="aH">Читать намаз и Коран осознанно</h3>
+    <ul id="aList"></ul>
+   </div>
+   <div class="kid">
+    <svg class="deco" viewBox="0 0 80 80" aria-hidden="true"><path d="M52 10a28 28 0 1 0 18 46A24 24 0 1 1 52 10Z" fill="#2456a8"/><path d="M60 22l2.5 6 6.5.5-5 4 1.6 6.4L60 35.4 54.4 38.9 56 32.5l-5-4 6.5-.5Z" fill="#e0a93b"/></svg>
+    <span class="tag" data-t="kTag">Детям от 6 лет</span>
+    <h3 data-t="kH">Буквы, которые хочется собирать</h3>
+    <ul id="kList"></ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="teacher" style="padding-top:0">
+ <div class="wrap teach">
+  <div class="seal">
+   <svg viewBox="0 0 400 400" aria-hidden="true"><g class="rot" fill="none" stroke="#e0a93b" stroke-width="1"><circle cx="200" cy="200" r="186" stroke-dasharray="3 6"/><g id="ring"></g></g></svg>
+   <span class="ar">حَافِظ</span>
+  </div>
+  <div class="rise">
+   <h2 data-t="tH">Эмин, хафиз Корана</h2>
+   <p data-t="tP">Знает Коран наизусть и учится в Турции, где чтение Корана преподают по давней османской школе. Ставит правильное произношение с первого урока, чтобы потом не переучиваться.</p>
+   <dl>
+    <div><dt data-t="t1d">Чтение</dt><dd data-t="t1">Хафс от Асыма</dd></div>
+    <div><dt data-t="t2d">Мазхаб</dt><dd data-t="t2">Ханафитский, с уважением ко всем</dd></div>
+    <div><dt data-t="t3d">Языки</dt><dd data-t="t3">Русский, турецкий, английский</dd></div>
+   </dl>
+  </div>
+ </div>
+</section>
+
+<section class="band hadith">
+ <div class="wrap">
+  <div class="ar">خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ</div>
+  <p data-t="hadith">Лучший из вас тот, кто изучил Коран и обучил ему других.</p>
+  <small data-t="hadithSrc">Хадис, сборник аль-Бухари</small>
+ </div>
+</section>
+
+<section class="band" id="plans">
+ <div class="wrap">
+  <div class="head rise"><h2 data-t="plH">Стоимость курса</h2><p data-t="plP">Цена за все восемь недель. Первое занятие бесплатно: познакомитесь с преподавателем и поймёте, подходит ли формат.</p></div>
+  <div class="plans" id="planList"></div>
+  <p class="sample" data-t="sample">Цены и состав тарифов в тестовой версии — пример, утвердим перед запуском.</p>
+ </div>
+</section>
+
+<section class="band" id="faq" style="padding-top:0">
+ <div class="wrap faq">
+  <aside><h2 data-t="faqH">Частые вопросы</h2><p data-t="faqP">Не нашли свой вопрос? Задайте его на бесплатном уроке, Эмин ответит лично.</p><a class="btn" href="#join" data-t="cta1">Записаться на пробный урок</a></aside>
+  <div id="faqList"></div>
+ </div>
+</section>
+
+<section class="band join" id="join">
+ <div class="wrap">
+  <div>
+   <h2 data-t="jH">Первый урок — бесплатно</h2>
+   <p data-t="jP">Оставьте контакт, и мы напишем в Telegram или WhatsApp, подберём группу по возрасту и времени. Набор на поток до Рамадана закрывается 6 декабря.</p>
+  </div>
+  <form id="f" novalidate>
+   <label><span data-t="fName">Как к вам обращаться</span><input id="fn" name="name" autocomplete="name" required></label>
+   <label><span data-t="fCont">Telegram или телефон</span><input id="fc" name="contact" autocomplete="tel" required></label>
+   <div>
+    <div style="font-size:14px;font-weight:600;margin-bottom:6px" data-t="fWho">Кто будет учиться</div>
+    <div class="seg">
+     <label><input type="radio" name="who" value="me" checked><span data-t="w1">Я</span></label>
+     <label><input type="radio" name="who" value="kid"><span data-t="w2">Ребёнок</span></label>
+     <label><input type="radio" name="who" value="both"><span data-t="w3">Вместе</span></label>
+    </div>
+   </div>
+   <label><span data-t="fLang">Язык занятий</span>
+    <select id="fl"><option value="ru">Русский</option><option value="tr">Türkçe</option><option value="en">English</option></select>
+   </label>
+   <button class="btn" type="submit" data-t="fBtn">Записаться</button>
+   <p class="note" data-t="fNote">Тестовая версия: заявка пока никуда не отправляется.</p>
+   <div class="ok"><div class="ar">جَزَاكَ ٱللَّهُ خَيْرًا</div><p data-t="okP" style="color:var(--mute);margin-top:8px">Спасибо! Мы напишем вам в течение дня.</p></div>
+  </form>
+ </div>
+</section>
+
+<footer><div class="wrap"><span class="logo"><span class="ar">اقْرَأْ</span><span>Iqra</span></span><span data-t="audioCr" style="flex-basis:100%;order:3;font-size:12.5px;opacity:.75"></span><span data-t="foot">Онлайн-школа чтения Корана · Турция · 2026</span></div></footer>
+
+<script>
+{
+const ART=[["ا","ألف","алиф","alif","elif","ʾ/ā",0],["ب","باء","ба","ba","be","b",1],["ت","تاء","та","ta","te","t",1],["ث","ثاء","са","tha","se","th",1],["ج","جيم","джим","jim","cim","j",1],["ح","حاء","ха","ḥa","ha","ḥ",1],["خ","خاء","хо","kha","hı","kh",1],["د","دال","даль","dal","dal","d",0],["ذ","ذال","заль","dhal","zel","dh",0],["ر","راء","ра","ra","ra","r",0],["ز","زاي","зай","zay","ze","z",0],["س","سين","син","sin","sin","s",1],["ش","شين","шин","shin","şın","sh",1],["ص","صاد","сод","ṣad","sad","ṣ",1],["ض","ضاد","дод","ḍad","dad","ḍ",1],["ط","طاء","то","ṭa","tı","ṭ",1],["ظ","ظاء","зо","ẓa","zı","ẓ",1],["ع","عين","айн","ʿayn","ayn","ʿ",1],["غ","غين","гайн","ghayn","ğayn","gh",1],["ف","فاء","фа","fa","fe","f",1],["ق","قاف","коф","qaf","kaf","q",1],["ك","كاف","кяф","kaf","kef","k",1],["ل","لام","лям","lam","lam","l",1],["م","ميم","мим","mim","mim","m",1],["ن","نون","нун","nun","nun","n",1],["ه","هاء","ха","ha","he","h",1],["و","واو","вав","waw","vav","w",0],["ي","ياء","йа","ya","ye","y",1]];
+const AYAH=[["ٱقْرَأْ","iqraʾ"],["بِٱسْمِ","bismi"],["رَبِّكَ","rabbika"],["ٱلَّذِى","alladhī"],["خَلَقَ","khalaq"]];
+const HAR=[["َ","a"],["ِ","i"],["ُ","u"],["ٌ","un"],["ْ","ab"]];
+const EX=["ا ب ت","بـ ـبـ ـب","بَ بِ بُ","أَبْ","بٌّ","بَا","بِسْمِ","ٱلْحَمْدُ"];
+const T={
+ru:{steps:[["Алфавит","28 букв и их звуки, точки отличают похожие буквы."],["Формы и связки","Как буква меняется в начале, середине и конце слова."],["Огласовки","Фатха, кясра, дамма: первые открытые слоги."],["Сукун","Закрытые слоги и знак «тишины»."],["Шадда и танвин","Удвоение звука и окончания -ан, -ин, -ун."],["Долгие гласные","Мадд и знаки мусхафа, которые встретятся в тексте."],["Слова и аяты","Слитное чтение и первые правила таджвида."],["Аль-Фатиха","Сура целиком и короткие суры для намаза."]],wk:"Неделя",
+a:["40 минут три раза в неделю, вечером по времени Москвы или Стамбула","Мини-группа до 6 человек или занятия один на один","Для сестёр отдельные группы: только голос, без камеры","Домашнее задание на 10–15 минут с голосовой проверкой"],
+k:["30 минут, чтобы не уставали, с игрой в каждом уроке","Карточки букв, раскраски и звёзды за прочитанное","Группы по возрасту: 6–8 и 9–12 лет","Родитель получает короткий отчёт после каждой недели"],
+plans:[["Мини-группа","6 900 ₽","до 6 человек, 24 урока",["Живые уроки с хафизом","Чат группы и проверка домашки","Записи занятий"],1],["Индивидуально","14 900 ₽","24 урока один на один",["Удобное вам время","Темп под вас","Разбор произношения на каждом уроке"],0],["Детская группа","5 900 ₽","дети 6–12 лет, 24 урока",["Игровой формат по 30 минут","Карточки и задания для печати","Отчёт для родителей"],0]],pick:"Выбрать",best:"Чаще выбирают",per:"за курс",
+faq:[["Я никогда не видел арабских букв. Успею?","Да, курс рассчитан на полный ноль. За восемь недель вы научитесь читать по слогам и прочтёте аль-Фатиху сами. Беглость придёт с практикой, и мы скажем, как её набрать в Рамадан."],["Нужно ли знать арабский язык?","Нет. Мы учим чтению: буквам, огласовкам и правильному произношению. Смысл аятов объясняем по-русски, но изучать грамматику не нужно."],["С какого возраста можно ребёнку?","С 6 лет, когда ребёнок уже держит внимание полчаса. Если ребёнок младше, напишите нам: подскажем, как подготовить его дома."],["Сколько времени нужно в неделю?","Три урока по 40 минут и около 15 минут в день на повторение. Детям меньше: 30 минут урок и 10 минут дома."],["Можно ли учиться без омовения?","Учиться по карточкам и с экрана можно и без омовения. Брать в руки мусхаф по ханафитскому мазхабу желательно в омовении, об этом расскажем на первом уроке."],["Я женщина. Можно ли учиться у преподавателя-мужчины?","Многие ханафитские учёные считают это допустимым при необходимости, со скромным общением и по делу. Поэтому сёстры занимаются в отдельных группах, только голосом, без камеры. Если вы следуете другому мнению, посоветуйтесь со своим имамом."],["Учил(а) в детстве, но всё забыл(а). Мне подойдёт?","Да. На пробном уроке проверим, что осталось, и подберём группу. Забытое обычно возвращается быстрее, чем учится с нуля."],["Я уже начинал(а) и бросал(а). Почему сейчас получится?","Есть понятная дата — Рамадан, живой преподаватель, который слушает именно вас, и группа рядом. Отстающих не ругают, а помогают догнать."],["Что если пропущу урок?","Каждое занятие записывается, а в чате группы можно задать вопрос преподавателю."],["Чем онлайн хуже живых занятий?","Для чтения разница небольшая: преподаватель слышит каждого и исправляет произношение. Зато не нужно никуда ехать, и можно заниматься из любой страны."]],
+mean:"forms",fIs:"отдельно",fIn:"в начале",fMd:"в середине",fFn:"в конце",nonc:"Эта буква не соединяется со следующей, поэтому у неё две формы.",con:"Соединяется с обеих сторон: у буквы четыре формы.",sound:"звук",noSpeech:"Браузер не дал воспроизвести звук. Проверьте, что звук на устройстве включён.",har:["фатха","кясра","дамма","танвин","сукун"],
+nPath:"Программа",nLab:"Попробовать",nTeacher:"Преподаватель",nPlans:"Стоимость",nFaq:"Вопросы",ayahMean:"Читай во имя Господа твоего, Который сотворил",ayahSrc:"Сура аль-Алак, 96:1 — первые ниспосланные слова",h1:"Научитесь читать Коран <em>до Рамадана</em>",lead:"Восемь недель с хафизом: от первой буквы до суры аль-Фатиха. Для взрослых и для детей, онлайн, в маленьких группах или один на один.",cta1:"Записаться на пробный урок",cta2:"Попробовать прочитать букву",days:"дней",hours:"часов",mins:"минут",cdNote:"До Рамадана 1448. Ожидается 8 февраля 2027, точная дата — по новолунию.",f1b:"8 недель",f1:"от алфавита до чтения сур",f2b:"24 урока",f2:"три в неделю по 40 минут",f3b:"до 6",f3:"учеников в группе",f4b:"RU · EN · TR",f4:"язык занятий на выбор",pathH:"Восемь ступеней — восемь недель",pathP:"Каждая неделя добавляет один навык. Старт 7 декабря, последнее занятие 31 января: остаётся неделя, чтобы спокойно войти в Рамадан и читать самостоятельно.",labH:"Попробуйте прямо сейчас",labP:"Нажмите на букву: увидите, как она меняется в начале, середине и конце слова, и услышите её. Ниже соберите свой первый слог.",sylH:"Соберите слог",nameBtn:"▶ Название буквы",sylNone:"Этот слог пока без звука: его запишет Эмин.",audioCr:"Названия букв: запись носителя арабского Elsanussi Mneina (MIT). Звуки букв и слоги озвучил хафиз Эмин; где его записи пока нет, звучит синтез речи.",whoH:"Один путь, два темпа",whoP:"Взрослые и дети учатся по одной методике, но уроки устроены по-разному.",aTag:"Взрослым",aH:"Читать намаз и Коран осознанно",kTag:"Детям от 6 лет",kH:"Буквы, которые хочется собирать",tH:"Эмин, хафиз Корана",tP:"Знает Коран наизусть и учится в Турции, где чтение Корана преподают по давней османской школе. Ставит правильное произношение с первого урока, чтобы потом не переучиваться.",t1d:"Чтение",t1:"Хафс от Асыма",t2d:"Мазхаб",t2:"Ханафитский, с уважением ко всем",t3d:"Языки",t3:"Русский, турецкий, английский",hadith:"Лучший из вас тот, кто изучил Коран и обучил ему других.",hadithSrc:"Хадис, сборник аль-Бухари",plH:"Стоимость курса",plP:"Цена за все восемь недель. Первое занятие бесплатно: познакомитесь с преподавателем и поймёте, подходит ли формат.",sample:"Цены и состав тарифов в тестовой версии — пример, утвердим перед запуском.",faqH:"Частые вопросы",faqP:"Не нашли свой вопрос? Задайте его на бесплатном уроке, Эмин ответит лично.",jH:"Первый урок — бесплатно",jP:"Оставьте контакт, и мы напишем в Telegram или WhatsApp, подберём группу по возрасту и времени. Набор на поток до Рамадана закрывается 6 декабря.",fName:"Как к вам обращаться",fCont:"Telegram или телефон",fWho:"Кто будет учиться",w1:"Я",w2:"Ребёнок",w3:"Вместе",fLang:"Язык занятий",fBtn:"Записаться",fNote:"Тестовая версия: заявка пока никуда не отправляется.",okP:"Спасибо! Мы напишем вам в течение дня.",foot:"Онлайн-школа чтения Корана · Турция · 2026",err:"Заполните имя и контакт",title:"Iqra — Коран до Рамадана"},
+en:{steps:[["Alphabet","28 letters and their sounds; dots tell look-alikes apart."],["Forms & joins","How a letter changes at the start, middle and end of a word."],["Short vowels","Fatha, kasra, damma: your first open syllables."],["Sukun","Closed syllables and the sign of silence."],["Shadda & tanwin","Doubled sounds and the -an, -in, -un endings."],["Long vowels","Madd and the mushaf signs you will meet in the text."],["Words & verses","Fluent joining and the first tajweed rules."],["Al-Fatiha","The whole surah and short surahs for prayer."]],wk:"Week",
+a:["40 minutes three times a week, evenings in Moscow or Istanbul time","Small group of up to 6, or one-to-one","Separate groups for sisters: voice only, no camera","10–15 minutes of homework with voice-note feedback"],
+k:["30-minute lessons with a game in every class","Letter cards, colouring pages and stars for reading","Age groups: 6–8 and 9–12","Parents get a short report every week"],
+plans:[["Small group","$79","up to 6 people, 24 lessons",["Live lessons with a hafiz","Group chat and homework review","Lesson recordings"],1],["One-to-one","$169","24 private lessons",["Your schedule","Your pace","Pronunciation check every lesson"],0],["Kids group","$69","ages 6–12, 24 lessons",["Playful 30-minute format","Printable cards and tasks","Report for parents"],0]],pick:"Choose",best:"Most popular",per:"per course",
+faq:[["I have never seen Arabic letters. Will I make it?","Yes, the course starts from zero. In eight weeks you will read syllable by syllable and recite al-Fatiha yourself. Fluency comes with practice, and we will show you how to build it during Ramadan."],["Do I need to know Arabic?","No. We teach reading: letters, vowel signs and correct pronunciation. We explain the meaning of verses in English, no grammar required."],["From what age can a child join?","From 6, when a child can focus for half an hour. If yours is younger, write to us and we will suggest how to prepare at home."],["How much time per week?","Three 40-minute lessons and about 15 minutes a day of review. For kids: 30-minute lessons and 10 minutes at home."],["Can I study without wudu?","Studying from cards or a screen is fine without wudu. In the Hanafi school it is preferred to hold a printed mushaf in wudu; we cover this in the first lesson."],["I am a woman. Can I learn from a male teacher?","Many Hanafi scholars allow it when needed, with modest, to-the-point communication. So sisters study in separate groups, voice only, with no camera. If you follow another view, ask your imam."],["I learned as a child but forgot everything. Is this for me?","Yes. In the trial lesson we check what you remember and pick the right group. Forgotten skills usually come back faster than learning from zero."],["I started before and gave up. Why will it work now?","A clear date (Ramadan), a live teacher who listens to you, and a group beside you. Nobody is scolded for falling behind; we help you catch up."],["What if I miss a lesson?","Every lesson is recorded, and you can ask the teacher in the group chat."],["Is online worse than in person?","For reading, the difference is small: the teacher hears each student and corrects pronunciation. And you can join from any country."]],
+fIs:"isolated",fIn:"initial",fMd:"medial",fFn:"final",nonc:"This letter does not join the next one, so it has only two forms.",con:"Joins on both sides: this letter has four forms.",sound:"sound",noSpeech:"The browser blocked playback. Check that sound is on.",har:["fatha","kasra","damma","tanwin","sukun"],
+nPath:"Programme",nLab:"Try it",nTeacher:"Teacher",nPlans:"Pricing",nFaq:"FAQ",ayahMean:"Read in the name of your Lord who created",ayahSrc:"Surah al-ʿAlaq, 96:1 — the first revealed words",h1:"Learn to read the Quran <em>before Ramadan</em>",lead:"Eight weeks with a hafiz: from the first letter to Surah al-Fatiha. For adults and children, online, in small groups or one-to-one.",cta1:"Book a free trial lesson",cta2:"Try reading a letter",days:"days",hours:"hours",mins:"min",cdNote:"Until Ramadan 1448. Expected on 8 February 2027, confirmed by the new moon.",f1b:"8 weeks",f1:"from the alphabet to reading surahs",f2b:"24 lessons",f2:"three a week, 40 minutes each",f3b:"up to 6",f3:"students per group",f4b:"RU · EN · TR",f4:"choose your class language",pathH:"Eight steps, eight weeks",pathP:"Each week adds one skill. We start on 7 December and finish on 31 January, leaving a week to settle into Ramadan reading on your own.",labH:"Try it right now",labP:"Tap a letter to see how it changes at the start, middle and end of a word, and hear it. Then build your first syllable below.",sylH:"Build a syllable",nameBtn:"▶ Letter name",sylNone:"No audio for this syllable yet: Emin will record it.",audioCr:"Letter names: native speaker recording by Elsanussi Mneina (MIT). Letter sounds and syllables are voiced by hafiz Emin; where his recording is not ready yet, a synthetic voice is used.",whoH:"One path, two paces",whoP:"Adults and children follow the same method, but the lessons feel different.",aTag:"For adults",aH:"Read your prayer and the Quran with confidence",kTag:"For kids 6+",kH:"Letters they want to collect",tH:"Emin, hafiz of the Quran",tP:"He knows the Quran by heart and studies in Turkey, home to a long Ottoman tradition of Quran teaching. He sets correct pronunciation from the first lesson, so you never have to relearn.",t1d:"Recitation",t1:"Hafs from ʿAsim",t2d:"Madhhab",t2:"Hanafi, respectful of all",t3d:"Languages",t3:"Russian, Turkish, English",hadith:"The best of you are those who learn the Quran and teach it.",hadithSrc:"Hadith, Sahih al-Bukhari",plH:"Course price",plP:"Price for all eight weeks. The first lesson is free: meet the teacher and see if the format suits you.",sample:"Prices and plans in this test version are examples; we will confirm them before launch.",faqH:"Questions",faqP:"Did not find your question? Ask it in the free lesson and Emin will answer personally.",jH:"First lesson is free",jP:"Leave your contact and we will message you on Telegram or WhatsApp to find a group that fits your age and time. Enrolment for the pre-Ramadan stream closes on 6 December.",fName:"Your name",fCont:"Telegram or phone",fWho:"Who will study",w1:"Me",w2:"My child",w3:"Both",fLang:"Class language",fBtn:"Sign up",fNote:"Test version: the form is not sent anywhere yet.",okP:"Thank you! We will message you within a day.",foot:"Online Quran reading school · Türkiye · 2026",err:"Please fill in your name and contact",title:"Iqra — Quran before Ramadan"},
+tr:{steps:[["Elif-Ba","28 harf ve sesleri; noktalar benzer harfleri ayırır."],["Harf şekilleri","Harfin kelimenin başında, ortasında ve sonunda değişimi."],["Harekeler","Üstün, esre, ötre: ilk açık heceler."],["Cezm","Kapalı heceler ve sükûn işareti."],["Şedde ve tenvin","Çift ses ve -en, -in, -ün sonları."],["Med harfleri","Uzatmalar ve mushaftaki işaretler."],["Kelime ve ayet","Akıcı okuma ve ilk tecvid kuralları."],["Fâtiha","Sûrenin tamamı ve namaz sûreleri."]],wk:"Hafta",
+a:["Haftada üç kez 40 dakika, İstanbul saatiyle akşamları","En fazla 6 kişilik grup veya birebir ders","Hanımlar için ayrı gruplar: yalnızca ses, kamera yok","Sesli kontrol ile 10–15 dakikalık ödev"],
+k:["Her derste oyun, 30 dakikalık dersler","Harf kartları, boyama sayfaları ve okumaya yıldız","Yaş grupları: 6–8 ve 9–12","Velilere her hafta kısa rapor"],
+plans:[["Küçük grup","₺2.900","en fazla 6 kişi, 24 ders",["Hafızla canlı dersler","Grup sohbeti ve ödev kontrolü","Ders kayıtları"],1],["Birebir","₺6.500","24 özel ders",["Size uygun saat","Kendi temponuz","Her derste telaffuz kontrolü"],0],["Çocuk grubu","₺2.500","6–12 yaş, 24 ders",["30 dakikalık oyunlu ders","Yazdırılabilir kartlar","Veli raporu"],0]],pick:"Seç",best:"En çok tercih edilen",per:"kurs ücreti",
+faq:[["Hiç Arap harfi görmedim. Yetişir miyim?","Evet, kurs sıfırdan başlar. Sekiz haftada heceleyerek okuyacak ve Fâtiha'yı kendiniz okuyacaksınız. Akıcılık pratikle gelir; Ramazan'da nasıl geliştireceğinizi göstereceğiz."],["Arapça bilmem gerekir mi?","Hayır. Okumayı öğretiyoruz: harfler, harekeler ve doğru telaffuz. Ayetlerin anlamını Türkçe açıklıyoruz, dil bilgisi gerekmez."],["Çocuklar kaç yaşında başlayabilir?","Yarım saat dikkatini toplayabildiği 6 yaşından itibaren. Daha küçükse bize yazın, evde nasıl hazırlanacağını anlatalım."],["Haftada ne kadar zaman gerekir?","40 dakikalık üç ders ve günde yaklaşık 15 dakika tekrar. Çocuklar için 30 dakikalık ders ve evde 10 dakika."],["Abdestsiz çalışabilir miyim?","Kartlardan veya ekrandan abdestsiz çalışılabilir. Hanefî mezhebine göre basılı mushafa abdestli dokunmak gerekir; ilk derste anlatıyoruz."],["Kadınım. Erkek hocadan öğrenebilir miyim?","Hanefî âlimlerin çoğu, ihtiyaç hâlinde ve ölçülü iletişimle bunu caiz görür. Bu yüzden hanımlar ayrı gruplarda, kamerasız, yalnızca sesle ders alır. Başka bir görüşe uyuyorsanız imamınıza danışın."],["Çocukken öğrendim ama unuttum. Bana uygun mu?","Evet. Deneme dersinde ne kaldığını görür, uygun grubu seçeriz. Unutulan genelde sıfırdan öğrenmekten hızlı geri gelir."],["Daha önce başlayıp bıraktım. Şimdi neden olsun?","Belli bir tarih (Ramazan), sizi dinleyen canlı bir hoca ve yanınızda bir grup var. Geride kalan azarlanmaz, yetişmesine yardım edilir."],["Dersi kaçırırsam?","Her ders kaydedilir, grup sohbetinde hocaya soru sorabilirsiniz."],["Online ders yüz yüzeden kötü mü?","Okuma için fark az: hoca herkesi dinler ve telaffuzu düzeltir. Üstelik her ülkeden katılabilirsiniz."]],
+fIs:"tek",fIn:"başta",fMd:"ortada",fFn:"sonda",nonc:"Bu harf kendinden sonrakine bitişmez, bu yüzden iki şekli vardır.",con:"İki yandan bitişir: dört şekli vardır.",sound:"ses",noSpeech:"Tarayıcı sesi çalmadı. Cihazın sesinin açık olduğunu kontrol edin.",har:["üstün","esre","ötre","tenvin","cezm"],
+nPath:"Program",nLab:"Deneyin",nTeacher:"Hoca",nPlans:"Ücret",nFaq:"Sorular",ayahMean:"Yaratan Rabbinin adıyla oku",ayahSrc:"Alak Sûresi, 96:1 — ilk inen kelimeler",h1:"Ramazan'a kadar <em>Kur'an okumayı</em> öğrenin",lead:"Bir hafızla sekiz hafta: ilk harften Fâtiha Sûresi'ne. Yetişkinler ve çocuklar için, online, küçük gruplarda veya birebir.",cta1:"Ücretsiz deneme dersi",cta2:"Bir harf okumayı deneyin",days:"gün",hours:"saat",mins:"dakika",cdNote:"Ramazan 1448'e kadar. 8 Şubat 2027 bekleniyor, kesin tarih hilale göre.",f1b:"8 hafta",f1:"Elif-Ba'dan sûre okumaya",f2b:"24 ders",f2:"haftada üç, 40'ar dakika",f3b:"en fazla 6",f3:"öğrenci bir grupta",f4b:"RU · EN · TR",f4:"ders dilini siz seçin",pathH:"Sekiz basamak, sekiz hafta",pathP:"Her hafta bir beceri ekler. 7 Aralık'ta başlıyor, 31 Ocak'ta bitiyoruz: Ramazan'a kendi başınıza okuyarak girmek için bir hafta kalıyor.",labH:"Hemen deneyin",labP:"Bir harfe dokunun: kelimenin başında, ortasında ve sonunda nasıl değiştiğini görün ve dinleyin. Aşağıda ilk hecenizi kurun.",sylH:"Hece kurun",nameBtn:"▶ Harfin adı",sylNone:"Bu hecenin sesi henüz yok: Emin hoca kaydedecek.",audioCr:"Harf adları: anadili Arapça olan Elsanussi Mneina kaydı (MIT). Harf sesleri ve heceler hafız Emin tarafından seslendirildi; kaydı henüz olmayanlarda yapay ses kullanılıyor.",whoH:"Tek yol, iki tempo",whoP:"Yetişkinler ve çocuklar aynı yöntemle öğrenir, ama dersler farklı işler.",aTag:"Yetişkinlere",aH:"Namazı ve Kur'an'ı bilerek okumak",kTag:"6 yaş ve üzeri çocuklara",kH:"Toplamak istenen harfler",tH:"Emin, Kur'an hafızı",tP:"Kur'an'ı ezbere bilir ve köklü Osmanlı okuma geleneğinin sürdüğü Türkiye'de eğitim alıyor. Doğru telaffuzu ilk dersten oturtur, sonradan düzeltmek gerekmez.",t1d:"Kıraat",t1:"Âsım'dan Hafs",t2d:"Mezhep",t2:"Hanefî, herkese saygılı",t3d:"Diller",t3:"Rusça, Türkçe, İngilizce",hadith:"Sizin en hayırlınız Kur'an'ı öğrenen ve öğretendir.",hadithSrc:"Hadis, Buhârî",plH:"Kurs ücreti",plP:"Sekiz haftanın tamamı için ücret. İlk ders ücretsiz: hocayla tanışın, formatın size uyup uymadığını görün.",sample:"Bu test sürümündeki fiyatlar örnektir; açılıştan önce netleştireceğiz.",faqH:"Sık sorulanlar",faqP:"Sorunuzu bulamadınız mı? Ücretsiz derste sorun, Emin hoca bizzat cevaplasın.",jH:"İlk ders ücretsiz",jP:"İletişim bilgilerinizi bırakın; Telegram veya WhatsApp'tan yazıp yaşınıza ve saatinize uygun grubu bulalım. Ramazan öncesi dönem kaydı 6 Aralık'ta kapanır.",fName:"Adınız",fCont:"Telegram veya telefon",fWho:"Kim öğrenecek",w1:"Ben",w2:"Çocuğum",w3:"İkimiz",fLang:"Ders dili",fBtn:"Kaydol",fNote:"Test sürümü: form henüz bir yere gönderilmiyor.",okP:"Teşekkürler! Bir gün içinde size yazacağız.",foot:"Online Kur'an okuma okulu · Türkiye · 2026",err:"Lütfen ad ve iletişim bilgisini girin",title:"Iqra — Ramazan'a kadar Kur'an"}
+};
+let lang="ru",cur=1,har=0,wi=0;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const AR_DIG="٠١٢٣٤٥٦٧٨٩";
+const arN=n=>String(n).replace(/\d/g,d=>AR_DIG[d]);
+const ZWJ="‍";
+function render(){
+ const L=T[lang];
+ document.documentElement.lang=lang;document.title=L.title;
+ document.querySelectorAll("[data-t]").forEach(e=>{const v=L[e.dataset.t];if(v!=null)e.textContent=v});
+ document.querySelectorAll("[data-th]").forEach(e=>{const v=L[e.dataset.th];if(v!=null)e.innerHTML=v});
+ document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lang));
+ $("steps").innerHTML=L.steps.map((s,i)=>`<article class="step"><div class="n">${arN(i+1)}</div><div class="ex">${EX[i]}</div><div class="wk">${L.wk} ${i+1}</div><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></article>`).join("");
+ $("aList").innerHTML=L.a.map(x=>`<li>${esc(x)}</li>`).join("");
+ $("kList").innerHTML=L.k.map(x=>`<li>${esc(x)}</li>`).join("");
+ $("planList").innerHTML=L.plans.map(p=>`<div class="plan${p[4]?" hit":""}">${p[4]?`<span class="badge">${esc(L.best)}</span>`:""}<h3>${esc(p[0])}</h3><div class="pr">${esc(p[1])} <small>${esc(L.per)}</small></div><div style="opacity:.75;font-size:15px">${esc(p[2])}</div><ul>${p[3].map(x=>`<li>${esc(x)}</li>`).join("")}</ul><a class="btn" href="#join">${esc(L.pick)}</a></div>`).join("");
+ $("faqList").innerHTML=L.faq.map((q,i)=>`<details${i?"":" open"}><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join("");
+
+ letter();if(window.__cd)window.__cd();
+}
+function hb(){
+ const L=T[lang],c=ART[cur][0],base=cur===0?"أ":c,kb=cur===0?"إ":c;
+ const ex=[base+HAR[0][0],kb+HAR[1][0],base+HAR[2][0],base+HAR[3][0],cur===0?"أَأْ":"أَ"+c+"ْ"];
+ $("harakat").innerHTML=L.har.map((h,i)=>`<button type="button" data-h="${i}" aria-pressed="${i===har}">${esc(h)} <span class="arl" style="font-size:24px">${ex[i]}</span></button>`).join("");
+}
+function letter(){
+ const L=T[lang],a=ART[cur],ch=a[0],c=a[6];
+ const nm=lang==="ru"?a[2]:lang==="en"?a[3]:a[4];
+ $("lName").textContent=nm.charAt(0).toUpperCase()+nm.slice(1);
+ $("lMeta").textContent=`${a[1]} · ${L.sound} «${a[5]}»`;
+ $("lBig").textContent=ch;
+ const f=[[ch,L.fIs],[c?ch+ZWJ:"",L.fIn],[c?ZWJ+ch+ZWJ:"",L.fMd],[ZWJ+ch,L.fFn]];
+ $("lForms").innerHTML=f.map(x=>`<div class="${x[0]?"":"na"}"><b>${x[0]||"—"}</b><small>${esc(x[1])}</small></div>`).join("");
+ $("lNote").textContent=c?L.con:L.nonc;
+ hb();
+ document.querySelectorAll("#abc button").forEach((b,i)=>b.setAttribute("aria-pressed",i===cur));
+ syl();
+}
+function syl(){
+ const a=ART[cur];let s,t;
+ const base=cur===0?"أ":a[0],cons=cur===0?"ʾ":a[5];
+ if(har===4){s=cur===0?"أَأْ":"أَ"+a[0]+"ْ";t="ʾa"+(cur===0?"ʾ":a[5])}
+ else{s=(har===1&&cur===0?"إ":base)+HAR[har][0];t=cons+HAR[har][1]}
+ $("sOut").textContent=s;$("sTr").textContent=t;if($("sylMsg"))$("sylMsg").textContent="";
+ document.querySelectorAll("#harakat button").forEach((b,i)=>b.setAttribute("aria-pressed",i===har));
+}
+let snd=null;
+const SETS=["fatha","kasra","damma"],MISSING={"kasra/062E":1};
+const hexOf=i=>ART[i][0].codePointAt(0).toString(16).toUpperCase().padStart(4,"0");
+function play(path){try{if(snd)snd.pause();snd=new Audio(path);const pr=snd.play();if(pr&&pr.catch)pr.catch(()=>{$("lNote").textContent=T[lang].noSpeech})}catch(e){$("lNote").textContent=T[lang].noSpeech}}
+const EMIN={"0627":"Unaiu","0628":"Uiuans","062A":"Uiuans","062B":"naUuis","062C":"Uiuaasn","062D":"suainU","062E":"insUu","062F":"Uiunas","0630":"Uiuans","0631":"naUius","0632":"Uuansi","0633":"Uunasi","0634":"Uiuans","0635":"Uiuans","0636":"Uuains","0637":"naUiuas","0638":"naUius","0639":"Uiuans","063A":"Uiuasn","0641":"Uuians","0642":"Uansiu","0643":"Uiuans","0644":"Uiuans","0645":"Uiuans","0646":"Uiuans","0647":"naUius","0648":"Uiusan","064A":"Uiuans"},HK=["a","i","u","U","s"],HD={a:"a",i:"i",u:"u",U:"un",s:"s",n:"n"};
+const em=(h,k)=>(EMIN[h]||"").includes(k)?"audio/emin/"+HD[k]+"/"+h+".mp3?v=5":null;
+function speak(i){const h=hexOf(i);play(em(h,"n")||"audio/"+h+".mp3")}
+function speakName(i){play("audio/"+hexOf(i)+".mp3")}
+function speakSyl(){const h=hexOf(cur),e=em(h,HK[har]);if(e){$("sylMsg").textContent="";play(e);return}const k=SETS[har]+"/"+h;if(har>2||MISSING[k]){$("sylMsg").textContent=T[lang].sylNone;return}$("sylMsg").textContent="";play("audio/"+k+".mp3")}
+$("abc").innerHTML=ART.map((a,i)=>`<button type="button" aria-label="${a[3]}" aria-pressed="${i===cur}">${a[0]}</button>`).join("");
+$("abc").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cur=[...b.parentNode.children].indexOf(b);letter();speak(cur)});
+$("harakat").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;har=+b.dataset.h;syl();speakSyl()});
+$("say").addEventListener("click",()=>speak(cur));$("sayName").addEventListener("click",()=>speakName(cur));$("saySyl").addEventListener("click",speakSyl);
+document.querySelector(".lang").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;lang=b.dataset.l;try{localStorage.setItem("iqra-lang",lang)}catch(_){}render();$("fl").value=lang});
+try{const s=localStorage.getItem("iqra-lang");if(s&&T[s])lang=s;else if((navigator.language||"").slice(0,2)==="tr")lang="tr"}catch(_){}
+/* ayah reading */
+$("ayah").innerHTML=AYAH.map(w=>`<span>${w[0]}</span>`).join(" ");
+const spans=[...$("ayah").children];
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function tick(){
+ spans.forEach((s,i)=>{s.className=i<wi?"done":i===wi?"on":""});
+ $("tr").textContent=AYAH.slice(0,wi+1).map(w=>w[1]).join(" ");
+ wi=(wi+1)%(AYAH.length+1);
+ if(wi===0){setTimeout(()=>{spans.forEach(s=>s.className="");$("tr").textContent=""},1400)}
+}
+if(reduce){spans.forEach(s=>s.className="done");$("tr").textContent=AYAH.map(w=>w[1]).join(" ")}else{tick();setInterval(tick,1100)}
+/* countdown + moon */
+const R=Date.UTC(2027,1,7,21,0,0);/* 8 Feb 2027 00:00 Istanbul/Moscow */
+const PL={ru:[["день","дня","дней"],["час","часа","часов"],["минута","минуты","минут"],["секунда","секунды","секунд"]],en:[["day","days"],["hour","hours"],["minute","minutes"],["second","seconds"]],tr:[["gün"],["saat"],["dakika"],["saniye"]]};
+function plural(n,f){if(f.length===1)return f[0];if(f.length===2)return n===1?f[0]:f[1];const a=n%10,b=n%100;return a===1&&b!==11?f[0]:a>=2&&a<=4&&(b<12||b>14)?f[1]:f[2]}
+const last={};
+function cd(){
+ const ms=Math.max(0,R-Date.now()),v=[Math.floor(ms/864e5),Math.floor(ms/36e5)%24,Math.floor(ms/6e4)%60,Math.floor(ms/1e3)%60];
+ ["D","H","M","S"].forEach((k,i)=>{const t=i?String(v[i]).padStart(2,"0"):String(v[i]),el=$("cd"+k);
+  if(last[k]!==t){el.textContent=t;if(last[k]!==undefined&&!reduce){el.classList.remove("tick");void el.offsetWidth;el.classList.add("tick")}last[k]=t}
+  $("l"+k).textContent=plural(v[i],PL[lang][i])});
+}
+window.__cd=cd;cd();setInterval(cd,1000);
+/* teacher ring */
+$("ring").innerHTML=Array.from({length:16},(_,i)=>`<path d="M200 30 212 52 200 74 188 52Z" transform="rotate(${i*22.5} 200 200)"/>`).join("");
+/* girih bg */
+const g=`<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><g fill='none' stroke='#e0a93b' stroke-width='1.2'><path d='M60 10 75 45 110 60 75 75 60 110 45 75 10 60 45 45Z'/><path d='M60 10 75 45 110 60 75 75 60 110 45 75 10 60 45 45Z' transform='rotate(45 60 60)'/><path d='M0 0 10 10M120 0 110 10M0 120 10 110M120 120 110 110'/></g></svg>`;
+document.documentElement.style.setProperty("--girih",`url("data:image/svg+xml,${encodeURIComponent(g)}")`);
+/* form */
+$("f").addEventListener("submit",e=>{e.preventDefault();if(!$("fn").value.trim()||!$("fc").value.trim()){$("fn").focus();$("fn").placeholder=T[lang].err;return}$("f").classList.add("sent")});
+render();$("fl").value=lang;
+}
+</script>
+</body>
+</html>
