@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://bagmanovdinar.github.io/iqra/sitemap.xml
+Sitemap: https://iqra-online.github.io/sitemap.xml
